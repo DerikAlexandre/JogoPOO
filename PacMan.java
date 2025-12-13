@@ -14,12 +14,15 @@ public class PacMan extends JPanel implements ActionListener, KeyListener {
 
     private Image muralhaimagem;
     private Image muralha2imagem;
+    private Image muralha3imagem;
     private Image mobAzul;
     private Image mobRoxo;
     private Image mobRobo;
     private Image mobVerde;
     private Image mobEspectro;
     private Image mobSentinela;
+    private Image mobfuracao;
+    private Image mobteleporte;
 
     private Image soldadoimagem;
     private Image soldadoBimagem;
@@ -31,11 +34,15 @@ public class PacMan extends JPanel implements ActionListener, KeyListener {
     private Image guerreiroCimagem;
     private Image guerreiroDimagem;
 
-    // IMAGENS DO NINJA - CORRIGIDO ✅
     private Image ninjaimagem;
     private Image ninjaBimagem;
     private Image ninjaCimagem;
     private Image ninjaDimagem;
+
+    private Image elfaimagem;
+    private Image elfaBimagem;
+    private Image elfaCimagem;
+    private Image elfaDimagem;
 
     // IMAGENS DOS TESOUROS
     private Image ouroImg;
@@ -81,27 +88,51 @@ public class PacMan extends JPanel implements ActionListener, KeyListener {
     // FASE 2
     private String[] fase2Map = {
             "XXXXXXXXXXXXXXXXXXX",
-            "X   1             X",
+            "X                 X",
             "X XX XXX XX XXX X X",
             "X        XX       X",
             "X XXXX XXXXXX XXX X",
-            "X         2       X",
+            "X    123456       X",
             "X XXX X XXXXX XXX X",
             "X     X   X   X   X",
-            "XX  XXXXX X XXXX oX",
-            "X  s      P       X",
+            "XX  XXXXX X XXXX  X",
+            "X    s    P       X",
             "X XXX XXX X XXX XXX",
             "X   X   X   X     X",
-            "X p X XXXXXXXXX r X",
-            "X                 X",
+            "X   X XXXXXXXXX   X",
+            "X          u      X",
             "X XXXX  XXX  XXXX X",
-            "X X     4       X X",
+            "X         t       X",
             "X XXXXX XXX XXXXX X",
-            "X       3         X",
+            "X                 X",
             "X XXXXX XXX XXXXX X",
-            "X   5  e X    6   X",
+            "X      e X        X",
             "XXXXXXXXXXXXXXXXXXX"
 
+    };
+    // FASE 3 - NOVO MAPA COM TODOS OS MONSTROS
+    private String[] fase3Map = {
+            "XXXXXXXXXXXXXXXXXXX",
+            "X  1              X",
+            "X XXX XXXXX XXX X X",
+            "X   X  b o  X   X X",
+            "X X X XXXXX X X X X",
+            "X X     2     X   X",
+            "X XXXXX XXX XXXXX X",
+            "X     X  p  X  e  X",
+            "XX  XXXXX XXXXX  XX",
+            "X    s    P       X",
+            "X XXX XXX XXX XXX X",
+            "X   X   u   X   3 X",
+            "X   XXXXXXXXXXX   X",
+            "X        t        X",
+            "X XXXX  XXX  XXXX X",
+            "X       4         X",
+            "X XXXXX XXX XXXXX X",
+            "X    b     o   5  X",
+            "X XXXXX XXX XXXXX X",
+            "X  r    X    6 t  X",
+            "XXXXXXXXXXXXXXXXXXX"
     };
 
     // MAPA ATUAL EM USO
@@ -130,30 +161,44 @@ public class PacMan extends JPanel implements ActionListener, KeyListener {
         addKeyListener(this);
         setFocusable(true);
 
+        //muralhas
         muralhaimagem = new ImageIcon(getClass().getResource("./Imagens/muralha.png")).getImage();
         muralha2imagem = new ImageIcon(getClass().getResource("./Imagens/muralha2.png")).getImage();
+        muralha3imagem = new ImageIcon(getClass().getResource("./Imagens/muralha3.png")).getImage();
 
+        //Inimigos
         mobAzul = new ImageIcon(getClass().getResource("./Imagens/monstroAzul.png")).getImage();
         mobRoxo = new ImageIcon(getClass().getResource("./Imagens/monstroRoxo.png")).getImage();
         mobRobo = new ImageIcon(getClass().getResource("./Imagens/monstroRobo.png")).getImage();
         mobVerde = new ImageIcon(getClass().getResource("./Imagens/monstroVerde.png")).getImage();
         mobEspectro = new ImageIcon(getClass().getResource("/Imagens/espectro.png")).getImage();
         mobSentinela = new ImageIcon(getClass().getResource("/Imagens/sentinela.png")).getImage();
+        mobfuracao = new ImageIcon(getClass().getResource("/Imagens/furacao.png")).getImage();
+        mobteleporte = new ImageIcon(getClass().getResource("/Imagens/mobsaltador.png")).getImage();
 
+        // classe 1 - SOLDADO
         soldadoimagem = new ImageIcon(getClass().getResource("./Imagens/soldadoCima.png")).getImage();
         soldadoBimagem = new ImageIcon(getClass().getResource("./Imagens/soldadoBaixo.png")).getImage();
         soldadoCimagem = new ImageIcon(getClass().getResource("./Imagens/soldadoEsquerda.png")).getImage();
         soldadoDimagem = new ImageIcon(getClass().getResource("./Imagens/soldadoDireita.png")).getImage();
 
+        // classe 2 - GUERREIRO
         guerreiroimagem = new ImageIcon(getClass().getResource("./Imagens/loboCima.png")).getImage();
         guerreiroBimagem = new ImageIcon(getClass().getResource("./Imagens/loboBaixo.png")).getImage();
         guerreiroCimagem = new ImageIcon(getClass().getResource("./Imagens/loboEsquerda.png")).getImage();
         guerreiroDimagem = new ImageIcon(getClass().getResource("./Imagens/loboDireita.png")).getImage();
 
+        // classe 3 - NINJA
         ninjaimagem = new ImageIcon(getClass().getResource("./Imagens/NinjaCima.png")).getImage();
         ninjaBimagem = new ImageIcon(getClass().getResource("./Imagens/NinjaBaixo.png")).getImage();
         ninjaCimagem = new ImageIcon(getClass().getResource("./Imagens/NinjaEsquerda.png")).getImage();
         ninjaDimagem = new ImageIcon(getClass().getResource("./Imagens/NinjaDireita.png")).getImage();
+
+        // classe 4 - ELFA
+        elfaimagem = new ImageIcon(getClass().getResource("./Imagens/elfaCima.png")).getImage();
+        elfaBimagem = new ImageIcon(getClass().getResource("./Imagens/elfaBaixo.png")).getImage();
+        elfaCimagem = new ImageIcon(getClass().getResource("./Imagens/elfaEsquerda.png")).getImage();
+        elfaDimagem = new ImageIcon(getClass().getResource("./Imagens/elfaDireita.png")).getImage();
 
         // CARREGAR IMAGENS DOS TESOUROS
         ouroImg = new ImageIcon(getClass().getResource("./Imagens/ouro.png")).getImage();
@@ -162,6 +207,7 @@ public class PacMan extends JPanel implements ActionListener, KeyListener {
         trofeuImg = new ImageIcon(getClass().getResource("./Imagens/trofeu.png")).getImage();
         bauImg = new ImageIcon(getClass().getResource("./Imagens/bau.png")).getImage();
         colarImg = new ImageIcon(getClass().getResource("./Imagens/colar.png")).getImage();
+
         // CARREGAR IMAGENS DOS TESOUROS DA MASMORRA
         pocaoImg = new ImageIcon(getClass().getResource("./Imagens/pocao.png")).getImage();
         pergaminhoImg = new ImageIcon(getClass().getResource("./Imagens/pergaminho.png")).getImage();
@@ -169,6 +215,7 @@ public class PacMan extends JPanel implements ActionListener, KeyListener {
         chaveImg = new ImageIcon(getClass().getResource("./Imagens/chave.png")).getImage();
         grimorioImg = new ImageIcon(getClass().getResource("./Imagens/grimorio.png")).getImage();
         espadaImg = new ImageIcon(getClass().getResource("./Imagens/espada.png")).getImage();
+
         // INICIA COM FASE 1
         tileMap = fase1Map;
         loadMap();
@@ -196,17 +243,20 @@ public class PacMan extends JPanel implements ActionListener, KeyListener {
         } else if (tipoPersonagem.equals("Ninja")) {
             pacman = new Ninja(ninjaDimagem, ninjaimagem, ninjaBimagem,
                     ninjaCimagem, pacmanStartX, pacmanStartY, tileSize, tileSize, walls, tileSize);
+        } else if (tipoPersonagem.equals("Elfa")) {
+            pacman = new Elfa(elfaDimagem, elfaimagem, elfaBimagem,
+                    elfaCimagem, pacmanStartX, pacmanStartY, tileSize, tileSize, walls, tileSize);
         }
 
         lives = pacman.getVidasIniciais();
         for (Inimigo ghost : ghosts) {
-        if (ghost instanceof MonstroSentinela) {
-            ((MonstroSentinela) ghost).setJogador(pacman);
+            if (ghost instanceof MonstroSentinela) {
+                ((MonstroSentinela) ghost).setJogador(pacman);
+            }
+            if (ghost instanceof MonstroRoxo) {
+                ((MonstroRoxo) ghost).setJogador(pacman);
+            }
         }
-        if (ghost instanceof MonstroRoxo) {
-            ((MonstroRoxo) ghost).setJogador(pacman);
-        }
-    }
 
         for (Inimigo ghost : ghosts) {
             char[] directions = { 'U', 'D', 'L', 'R' };
@@ -233,11 +283,20 @@ public class PacMan extends JPanel implements ActionListener, KeyListener {
                 int y = r * tileSize;
 
                 if (tileMapChar == 'X') {
-                    // Usa imagem diferente dependendo da fase
-                    Image imagemParede = (faseAtual == 1) ? muralhaimagem : muralha2imagem;
+                    Image imagemParede;
+
+                    if (faseAtual == 1) {
+                        imagemParede = muralhaimagem;      // Fase 1
+                    } else if (faseAtual == 2) {
+                        imagemParede = muralha2imagem;     // Fase 2
+                    } else { 
+                        imagemParede = muralha3imagem;     // Fase 3
+                    }
+
                     Block wall = new Block(imagemParede, x, y, tileSize, tileSize);
                     walls.add(wall);
-                } else if (tileMapChar == 'b') {
+                }
+                else if (tileMapChar == 'b') {
                     MonstroAzul ghost = new MonstroAzul(mobAzul, x, y, tileSize, tileSize, walls, tileSize, boardWidth,
                             boardHeight);
                     ghosts.add(ghost);
@@ -253,24 +312,34 @@ public class PacMan extends JPanel implements ActionListener, KeyListener {
                     MonstroVerde ghost = new MonstroVerde(mobVerde, x, y, tileSize, tileSize, walls, tileSize,
                             boardWidth, boardHeight);
                     ghosts.add(ghost);
-                } else if (tileMapChar == 'e') {  // ← ADICIONE ESTA PARTE
+                } else if (tileMapChar == 'e') { // ADICIONE ESTA PARTE
                     MonstroEspectro ghost = new MonstroEspectro(mobEspectro, x, y, tileSize, tileSize, walls, tileSize,
                             boardWidth, boardHeight);
-                    ghosts.add(ghost); 
-                
-                } else if (tileMapChar == 's') {  // ← ADICIONE ESTA PARTE
-                    MonstroSentinela ghost = new MonstroSentinela(mobSentinela, x, y, tileSize, tileSize, walls, tileSize,
+                    ghosts.add(ghost);
+
+                } else if (tileMapChar == 's') { // ADICIONE ESTA PARTE
+                    MonstroSentinela ghost = new MonstroSentinela(mobSentinela, x, y, tileSize, tileSize, walls,
+                            tileSize,
                             boardWidth, boardHeight);
-                    ghosts.add(ghost); 
-                }else if (tileMapChar == 'P') {
+                    ghosts.add(ghost);
+                } else if (tileMapChar == 't') { // ADICIONE ESTA PARTE
+                    MonstroFuracao ghost = new MonstroFuracao(mobfuracao, x, y, tileSize, tileSize, walls, tileSize,
+                            boardWidth, boardHeight);
+                    ghosts.add(ghost);
+                } else if (tileMapChar == 'u') { // ADICIONE ESTA PARTE
+                    MonstroTeleporte ghost = new MonstroTeleporte(mobteleporte, x, y, tileSize, tileSize, walls,
+                            tileSize,
+                            boardWidth, boardHeight);
+                    ghosts.add(ghost);
+                } else if (tileMapChar == 'P') {
                     pacmanStartX = x;
                     pacmanStartY = y;
                 }
                 // CARREGAR OS 6 TESOUROS
                 // CARREGAR OS 6 TESOUROS (muda conforme a fase)
                 else if (tileMapChar == '1') {
-                    Image img = (faseAtual == 1) ? ouroImg : pocaoImg;
-                    String tipo = (faseAtual == 1) ? "ouro" : "pocao";
+                    Image img = (faseAtual == 1) ? ouroImg : (faseAtual == 2) ? pocaoImg : pocaoImg;
+                    String tipo = (faseAtual == 1) ? "ouro" : (faseAtual == 2) ? "pocao" : "pocao";
                     Block treasure = new Block(img, x, y, tileSize, tileSize, tipo);
                     treasures.add(treasure);
                 } else if (tileMapChar == '2') {
@@ -398,11 +467,11 @@ public class PacMan extends JPanel implements ActionListener, KeyListener {
         // Atributos
         g.setFont(new Font("Arial", Font.BOLD, 15));
         g.setColor(new Color(180, 220, 255));
-        g.drawString("⚡ Velocidade: NORMAL", boardWidth / 2 - 100, cardY1 + 58);
+        g.drawString("Velocidade: NORMAL", boardWidth / 2 - 100, cardY1 + 58);
         g.setColor(new Color(255, 150, 150));
         g.drawString(" Vida: 100", boardWidth / 2 - 100, cardY1 + 75);
         g.setColor(new Color(255, 215, 0));
-        g.drawString("★ Vidas: 2", boardWidth / 2 + 20, cardY1 + 75);
+        g.drawString("Vidas: 2", boardWidth / 2 + 20, cardY1 + 75);
 
         // ====== CARD DO GUERREIRO ======
         int cardY2 = 270;
@@ -442,11 +511,11 @@ public class PacMan extends JPanel implements ActionListener, KeyListener {
 
         g.setFont(new Font("Arial", Font.BOLD, 15));
         g.setColor(new Color(180, 255, 200));
-        g.drawString("⚡ Velocidade: LENTA", boardWidth / 2 - 100, cardY2 + 58);
+        g.drawString("Velocidade: LENTA", boardWidth / 2 - 100, cardY2 + 58);
         g.setColor(new Color(255, 150, 150));
         g.drawString("Vida: 150", boardWidth / 2 - 100, cardY2 + 75);
         g.setColor(new Color(255, 215, 0));
-        g.drawString("★ Vidas: 3", boardWidth / 2 + 20, cardY2 + 75);
+        g.drawString("Vidas: 3", boardWidth / 2 + 20, cardY2 + 75);
 
         // ====== CARD DO NINJA ======
         int cardY3 = 380;
@@ -486,28 +555,74 @@ public class PacMan extends JPanel implements ActionListener, KeyListener {
 
         g.setFont(new Font("Arial", Font.BOLD, 15));
         g.setColor(new Color(255, 180, 255));
-        g.drawString("⚡ Velocidade: RAPIDA", boardWidth / 2 - 100, cardY3 + 58);
+        g.drawString("Velocidade: RAPIDA", boardWidth / 2 - 100, cardY3 + 58);
         g.setColor(new Color(255, 150, 150));
         g.drawString(" Vida: 70", boardWidth / 2 - 100, cardY3 + 75);
         g.setColor(new Color(255, 215, 0));
-        g.drawString("★ Vidas: 1", boardWidth / 2 + 20, cardY3 + 75);
+        g.drawString("Vidas: 1", boardWidth / 2 + 20, cardY3 + 75);
 
         // Rodapé com efeito
         g.setColor(new Color(100, 100, 150));
         g.setFont(new Font("Arial", Font.BOLD, 13));
-        g.drawString("Use as setas do teclado | Complete 2 fases!", boardWidth / 2 - 180, 530);
+        g.drawString("Use as setas do teclado | Complete 2 fases!", boardWidth / 2 - 180, 630);
 
         // Versão com brilho
         g.setColor(new Color(80, 80, 120));
         g.setFont(new Font("Arial", Font.BOLD, 11));
         g.drawString("v2.0", 10, boardHeight - 10);
+
+        // ====== CARD DA ELFA ======
+        int cardY4 = 490;
+
+        g.setColor(new Color(0, 0, 0, 80));
+        g.fillRoundRect(boardWidth / 2 - 218, cardY4 + 4, 440, 90, 20, 20);
+
+        GradientPaint cardGrad4 = new GradientPaint(0, cardY4, new Color(200, 100, 200, 40),
+                0, cardY4 + 90, new Color(150, 50, 150, 60));
+        g2d.setPaint(cardGrad4);
+        g2d.fillRoundRect(boardWidth / 2 - 220, cardY4, 440, 90, 20, 20);
+
+        g2d.setStroke(new BasicStroke(3));
+        g2d.setColor(new Color(255, 150, 255));
+        g2d.drawRoundRect(boardWidth / 2 - 220, cardY4, 440, 90, 20, 20);
+
+        g2d.setStroke(new BasicStroke(1));
+        g2d.setColor(new Color(255, 180, 255, 80));
+        g2d.drawRoundRect(boardWidth / 2 - 218, cardY4 + 2, 436, 86, 18, 18);
+
+        GradientPaint numGrad4 = new GradientPaint(boardWidth / 2 - 200, cardY4 + 20, new Color(200, 100, 200),
+                boardWidth / 2 - 200, cardY4 + 70, new Color(150, 50, 150));
+        g2d.setPaint(numGrad4);
+        g2d.fillOval(boardWidth / 2 - 210, cardY4 + 20, 50, 50);
+
+        g2d.setStroke(new BasicStroke(2));
+        g2d.setColor(new Color(255, 150, 255));
+        g2d.drawOval(boardWidth / 2 - 210, cardY4 + 20, 50, 50);
+
+        g.setColor(Color.WHITE);
+        g.setFont(new Font("Impact", Font.BOLD, 36));
+        g.drawString("4", boardWidth / 2 - 197, cardY4 + 55);
+
+        g.setColor(new Color(255, 200, 255));
+        g.setFont(new Font("Impact", Font.BOLD, 34));
+        g.drawString("ELFA", boardWidth / 2 - 100, cardY4 + 38);
+
+        g.setFont(new Font("Arial", Font.BOLD, 15));
+        g.setColor(new Color(255, 180, 255));
+        g.drawString("Velocidade: RAPIDA", boardWidth / 2 - 100, cardY4 + 58);
+        g.setColor(new Color(255, 150, 150));
+        g.drawString(" Vida: 80", boardWidth / 2 - 100, cardY4 + 75);
+        g.setColor(new Color(255, 215, 0));
+        g.drawString("Vidas: 1", boardWidth / 2 + 20, cardY4 + 75);
     }
 
     public void draw(Graphics g) {
         if (faseAtual == 1) {
             g.setColor(Color.DARK_GRAY); // cor mapa 01
         } else if (faseAtual == 2) {
-            g.setColor(new Color(54, 54, 54)); // cinza coisado
+            g.setColor(new Color(54, 54, 54)); // cor mapa 02
+        } else if (faseAtual == 3) {
+            g.setColor(new Color(139, 69, 1)); // cor mapa 03
         }
         g.fillRect(0, 0, boardWidth, boardHeight);
 
@@ -546,11 +661,12 @@ public class PacMan extends JPanel implements ActionListener, KeyListener {
         pacman.mover();
 
         // COLETAR TESOUROS
+
         Block treasureCollected = null;
         for (Block treasure : treasures) {
             if (collision(pacman, treasure)) {
                 treasureCollected = treasure;
-                score += 100;
+                score += treasure.getValor();
             }
         }
         treasures.remove(treasureCollected);
@@ -565,32 +681,71 @@ public class PacMan extends JPanel implements ActionListener, KeyListener {
                 loadMap();
 
                 // RECRIA O PERSONAGEM COM O NOVO MAPA
-               // RECRIA O PERSONAGEM COM O NOVO MAPA
-           if (personagemSelecionado.equals("Soldado")) {
-                pacman = new Soldado(soldadoDimagem, soldadoimagem, soldadoBimagem,
+                if (personagemSelecionado.equals("Soldado")) {
+                    pacman = new Soldado(soldadoDimagem, soldadoimagem, soldadoBimagem,
                             soldadoCimagem, pacmanStartX, pacmanStartY, tileSize, tileSize, walls, tileSize);
-           } else if (personagemSelecionado.equals("Guerreiro")) {
-                pacman = new Guerreiro(guerreiroDimagem, guerreiroimagem, guerreiroBimagem,
+                } else if (personagemSelecionado.equals("Guerreiro")) {
+                    pacman = new Guerreiro(guerreiroDimagem, guerreiroimagem, guerreiroBimagem,
                             guerreiroCimagem, pacmanStartX, pacmanStartY, tileSize, tileSize, walls, tileSize);
-           } else if (personagemSelecionado.equals("Ninja")) {
-                pacman = new Ninja(ninjaDimagem, ninjaimagem, ninjaBimagem,
+                } else if (personagemSelecionado.equals("Ninja")) {
+                    pacman = new Ninja(ninjaDimagem, ninjaimagem, ninjaBimagem,
                             ninjaCimagem, pacmanStartX, pacmanStartY, tileSize, tileSize, walls, tileSize);
-           }
-           
-           // ↓↓↓ ADICIONE ESTE BLOCO AQUI ↓↓↓
-           for (Inimigo ghost : ghosts) {
-               if (ghost instanceof MonstroSentinela) {
-                   ((MonstroSentinela) ghost).setJogador(pacman);
-               }
-               if (ghost instanceof MonstroRoxo) {
-                   ((MonstroRoxo) ghost).setJogador(pacman);
-               }
-           }
-           // ↑↑↑ FIM DA CORREÇÃO ↑↑↑
+                } else if (personagemSelecionado.equals("Elfa")) {
+                    pacman = new Elfa(elfaDimagem, elfaimagem, elfaBimagem,
+                            elfaCimagem, pacmanStartX, pacmanStartY, tileSize, tileSize, walls, tileSize);
+                }
 
-           resetPositions(); 
-       } else if (faseAtual == 3) {
-                // TERMINOU A FASE 2, VOLTA PRO MENU
+                // ADICIONE ESTE BLOCO AQUI
+                for (Inimigo ghost : ghosts) {
+                    if (ghost instanceof MonstroSentinela) {
+                        ((MonstroSentinela) ghost).setJogador(pacman);
+                    }
+                    if (ghost instanceof MonstroRoxo) {
+                        ((MonstroRoxo) ghost).setJogador(pacman);
+                    }
+                    if (ghost instanceof MonstroTeleporte) {
+                        ((MonstroTeleporte) ghost).setJogador(pacman);
+                    }
+
+                }
+                // FIM DA CORREÇÃO
+
+                resetPositions();
+            } else if (faseAtual == 3) {
+                // VAI PARA FASE 3
+                tileMap = fase3Map;
+                loadMap();
+
+                if (personagemSelecionado.equals("Soldado")) {
+                    pacman = new Soldado(soldadoDimagem, soldadoimagem, soldadoBimagem,
+                            soldadoCimagem, pacmanStartX, pacmanStartY, tileSize, tileSize, walls, tileSize);
+                } else if (personagemSelecionado.equals("Guerreiro")) {
+                    pacman = new Guerreiro(guerreiroDimagem, guerreiroimagem, guerreiroBimagem,
+                            guerreiroCimagem, pacmanStartX, pacmanStartY, tileSize, tileSize, walls, tileSize);
+                } else if (personagemSelecionado.equals("Ninja")) {
+                    pacman = new Ninja(ninjaDimagem, ninjaimagem, ninjaBimagem,
+                            ninjaCimagem, pacmanStartX, pacmanStartY, tileSize, tileSize, walls, tileSize);
+                } else if (personagemSelecionado.equals("Elfa")) {
+                    pacman = new Elfa(elfaDimagem, elfaimagem, elfaBimagem,
+                            elfaCimagem, pacmanStartX, pacmanStartY, tileSize, tileSize, walls, tileSize);
+                }
+
+                for (Inimigo ghost : ghosts) {
+                    if (ghost instanceof MonstroSentinela) {
+                        ((MonstroSentinela) ghost).setJogador(pacman);
+                    }
+                    if (ghost instanceof MonstroRoxo) {
+                        ((MonstroRoxo) ghost).setJogador(pacman);
+                    }
+                    if (ghost instanceof MonstroTeleporte) {
+                        ((MonstroTeleporte) ghost).setJogador(pacman);
+                    }
+                }
+
+                resetPositions();
+
+            } else if (faseAtual == 4) {
+                // TERMINOU A FASE 3, VOLTA PRO MENU
                 gameLoop.stop();
                 menuAtivo = true;
                 gameOver = false;
@@ -618,6 +773,9 @@ public class PacMan extends JPanel implements ActionListener, KeyListener {
     public void move() {
         for (Inimigo ghost : ghosts) {
             if (pacman.collision(ghost)) {
+                // ✅ CHAMA O MÉTODO DA INTERFACE
+                pacman.receberAtaque();
+
                 lives -= 1;
                 if (lives == 0) {
                     gameOver = true;
@@ -665,6 +823,8 @@ public class PacMan extends JPanel implements ActionListener, KeyListener {
                 iniciarJogo("Guerreiro");
             } else if (e.getKeyCode() == KeyEvent.VK_3) {
                 iniciarJogo("Ninja");
+            } else if (e.getKeyCode() == KeyEvent.VK_4) {
+                iniciarJogo("Elfa");
             }
             return;
         }
@@ -681,7 +841,12 @@ public class PacMan extends JPanel implements ActionListener, KeyListener {
             repaint();
             return;
         }
-
+        // ✅ DASH DA ELFA - ADICIONE ESTE BLOCO ANTES DOS CONTROLES
+        if (e.getKeyCode() == KeyEvent.VK_SPACE) {
+            if (pacman instanceof Elfa) {
+                ((Elfa) pacman).usarDash();
+            }
+        }
         if (e.getKeyCode() == KeyEvent.VK_UP) {
             pacman.updateDirection('U');
             pacman.atualizarImagem();

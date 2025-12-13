@@ -1,6 +1,5 @@
 import java.awt.*;
 import java.util.HashSet;
-import java.util.Random;
 
 public class MonstroEspectro extends Inimigo {
     private long ultimaAtivacao = 0;
